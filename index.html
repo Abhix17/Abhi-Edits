@@ -1280,6 +1280,7 @@
       max-width: min(44vw, 720px);
       object-fit: contain;
       object-position: right bottom;
+      transform: translateX(-130px);
       filter: brightness(0.9) contrast(1.06) saturate(0.94) drop-shadow(-14px 12px 32px rgba(0, 0, 0, 0.65));
       -webkit-mask-image: linear-gradient(to top, transparent 0%, rgba(0, 0, 0, 0.35) 10%, rgba(0, 0, 0, 0.82) 22%, #000 34%);
       mask-image: linear-gradient(to top, transparent 0%, rgba(0, 0, 0, 0.35) 10%, rgba(0, 0, 0, 0.82) 22%, #000 34%);
@@ -1557,8 +1558,8 @@
     /* Left-side Miles Morales cutout */
     .exp__visual {
       position: absolute;
-      left: calc(clamp(0px, 1.5vw, 44px) + 60px);
-      bottom: calc(clamp(16px, 5vh, 64px) + 30px);
+      left: calc(clamp(0px, 1.5vw, 44px) + 260px);
+      bottom: calc(clamp(16px, 5vh, 64px) + 20px);
       height: min(86dvh, 790px);
       display: flex;
       align-items: center;
@@ -5299,8 +5300,10 @@
             <article class="cw-card cw-card--landscape" style="--delay: 0.22s;">
               <div class="cw-frame cw-frame--landscape" role="button" tabindex="0"
                 aria-label="Play Premium Talking-head & SaaS animation edits" aria-pressed="false">
-                <video class="cw-video" data-src="https://res.cloudinary.com/n8wnodoc/video/upload/v1797695137/pr1.mp4" preload="none"
-                  poster="https://res.cloudinary.com/n8wnodoc/video/upload/so_2.3,f_auto,q_auto/v1797695137/pr1.jpg" playsinline loop></video>
+                <video class="cw-video" data-src="https://res.cloudinary.com/n8wnodoc/video/upload/v1797695137/pr1.mp4"
+                  preload="none"
+                  poster="https://res.cloudinary.com/n8wnodoc/video/upload/so_2.3,f_auto,q_auto/v1797695137/pr1.jpg"
+                  playsinline loop></video>
                 <div class="cw-placeholder" aria-hidden="true">
                   <span class="cw-placeholder__label">Video 01</span>
                 </div>
@@ -5343,8 +5346,10 @@
             <article class="cw-card cw-card--portrait" style="--delay: 0.34s;">
               <div class="cw-frame cw-frame--portrait" role="button" tabindex="0" aria-label="Play Retention cuts reel"
                 aria-pressed="false">
-                <video class="cw-video" data-src="https://res.cloudinary.com/n8wnodoc/video/upload/v1797695134/pr2.mp4" preload="none"
-                  poster="https://res.cloudinary.com/n8wnodoc/video/upload/so_3,f_auto,q_auto/v1797695134/pr2.jpg" playsinline loop></video>
+                <video class="cw-video" data-src="https://res.cloudinary.com/n8wnodoc/video/upload/v1797695134/pr2.mp4"
+                  preload="none"
+                  poster="https://res.cloudinary.com/n8wnodoc/video/upload/so_3,f_auto,q_auto/v1797695134/pr2.jpg"
+                  playsinline loop></video>
                 <div class="cw-placeholder" aria-hidden="true">
                   <span class="cw-placeholder__label">Video 02</span>
                 </div>
@@ -5367,8 +5372,10 @@
             <article class="cw-card cw-card--portrait" style="--delay: 0.46s;">
               <div class="cw-frame cw-frame--portrait" role="button" tabindex="0" aria-label="Play Motion captions reel"
                 aria-pressed="false">
-                <video class="cw-video" data-src="https://res.cloudinary.com/n8wnodoc/video/upload/v1797695132/pr3.mp4" preload="none"
-                  poster="https://res.cloudinary.com/n8wnodoc/video/upload/so_1.1,f_auto,q_auto/v1797695132/pr3.jpg" playsinline loop></video>
+                <video class="cw-video" data-src="https://res.cloudinary.com/n8wnodoc/video/upload/v1797695132/pr3.mp4"
+                  preload="none"
+                  poster="https://res.cloudinary.com/n8wnodoc/video/upload/so_1.1,f_auto,q_auto/v1797695132/pr3.jpg"
+                  playsinline loop></video>
                 <div class="cw-placeholder" aria-hidden="true">
                   <span class="cw-placeholder__label">Video 03</span>
                 </div>
@@ -5505,8 +5512,10 @@
             <article class="cw-card cw-card--square" style="--delay: 0.2s;">
               <div class="cw-frame cw-frame--square" role="button" tabindex="0"
                 aria-label="Play BMW M4 4K automotive edit" aria-pressed="false">
-                <video class="cw-video" data-src="https://res.cloudinary.com/n8wnodoc/video/upload/v1797695958/BMW_cls.mp4" preload="none"
-                  poster="https://res.cloudinary.com/n8wnodoc/video/upload/so_10.5,f_auto,q_auto/v1797695958/BMW_cls.jpg" playsinline loop></video>
+                <video class="cw-video"
+                  data-src="https://res.cloudinary.com/n8wnodoc/video/upload/v1797695958/BMW_cls.mp4" preload="none"
+                  poster="https://res.cloudinary.com/n8wnodoc/video/upload/so_10.5,f_auto,q_auto/v1797695958/BMW_cls.jpg"
+                  playsinline loop></video>
                 <span class="cw-play-btn" aria-hidden="true">
                   <svg class="cw-play-icon" viewBox="0 0 24 24">
                     <path d="M8 5.5v13l11-6.5-11-6.5z" />
@@ -5525,8 +5534,11 @@
             <article class="cw-card cw-card--landscape" style="--delay: 0.3s;">
               <div class="cw-frame cw-frame--landscape" role="button" tabindex="0"
                 aria-label="Play Mercedes AMG GT automotive edit" aria-pressed="false">
-                <video class="cw-video cw-video--rot-ccw" data-src="https://res.cloudinary.com/n8wnodoc/video/upload/v1797695910/Mercedes_Benz.mp4" preload="none"
-                  poster="https://res.cloudinary.com/n8wnodoc/video/upload/so_10.5,f_auto,q_auto/v1797695910/Mercedes_Benz.jpg" playsinline loop></video>
+                <video class="cw-video cw-video--rot-ccw"
+                  data-src="https://res.cloudinary.com/n8wnodoc/video/upload/v1797695910/Mercedes_Benz.mp4"
+                  preload="none"
+                  poster="https://res.cloudinary.com/n8wnodoc/video/upload/so_10.5,f_auto,q_auto/v1797695910/Mercedes_Benz.jpg"
+                  playsinline loop></video>
                 <span class="cw-play-btn" aria-hidden="true">
                   <svg class="cw-play-icon" viewBox="0 0 24 24">
                     <path d="M8 5.5v13l11-6.5-11-6.5z" />
@@ -5545,8 +5557,10 @@
             <article class="cw-card cw-card--landscape" style="--delay: 0.4s;">
               <div class="cw-frame cw-frame--landscape" role="button" tabindex="0"
                 aria-label="Play Pagani V12 showcase edit" aria-pressed="false">
-                <video class="cw-video cw-video--rot-ccw" data-src="https://res.cloudinary.com/n8wnodoc/video/upload/v1797695933/pagani_2.mp4" preload="none"
-                  poster="https://res.cloudinary.com/n8wnodoc/video/upload/so_7.7,f_auto,q_auto/v1797695933/pagani_2.jpg" playsinline loop></video>
+                <video class="cw-video cw-video--rot-ccw"
+                  data-src="https://res.cloudinary.com/n8wnodoc/video/upload/v1797695933/pagani_2.mp4" preload="none"
+                  poster="https://res.cloudinary.com/n8wnodoc/video/upload/so_7.7,f_auto,q_auto/v1797695933/pagani_2.jpg"
+                  playsinline loop></video>
                 <span class="cw-play-btn" aria-hidden="true">
                   <svg class="cw-play-icon" viewBox="0 0 24 24">
                     <path d="M8 5.5v13l11-6.5-11-6.5z" />
@@ -5568,9 +5582,11 @@
             <article class="cw-card cw-card--landscape" style="--delay: 0.48s;">
               <div class="cw-frame cw-frame--landscape" role="button" tabindex="0"
                 aria-label="Play Aston Martin Valkyrie automotive edit" aria-pressed="false">
-                <video class="cw-video cw-video--rot-ccw" data-src="https://res.cloudinary.com/n8wnodoc/video/upload/v1797695834/Aston_Martin.mp4"
-                  preload="none" poster="https://res.cloudinary.com/n8wnodoc/video/upload/so_9.6,f_auto,q_auto/v1797695834/Aston_Martin.jpg" playsinline
-                  loop></video>
+                <video class="cw-video cw-video--rot-ccw"
+                  data-src="https://res.cloudinary.com/n8wnodoc/video/upload/v1797695834/Aston_Martin.mp4"
+                  preload="none"
+                  poster="https://res.cloudinary.com/n8wnodoc/video/upload/so_9.6,f_auto,q_auto/v1797695834/Aston_Martin.jpg"
+                  playsinline loop></video>
                 <span class="cw-play-btn" aria-hidden="true">
                   <svg class="cw-play-icon" viewBox="0 0 24 24">
                     <path d="M8 5.5v13l11-6.5-11-6.5z" />
@@ -5589,8 +5605,11 @@
             <article class="cw-card cw-card--portrait" style="--delay: 0.56s;">
               <div class="cw-frame cw-frame--portrait" role="button" tabindex="0"
                 aria-label="Play Porsche 911 GT3 RS reel" aria-pressed="false">
-                <video class="cw-video" data-src="https://res.cloudinary.com/n8wnodoc/video/upload/v1797695966/911_gt3_rs_1.mp4" preload="none"
-                  poster="https://res.cloudinary.com/n8wnodoc/video/upload/so_4.7,f_auto,q_auto/v1797695966/911_gt3_rs_1.jpg" playsinline loop></video>
+                <video class="cw-video"
+                  data-src="https://res.cloudinary.com/n8wnodoc/video/upload/v1797695966/911_gt3_rs_1.mp4"
+                  preload="none"
+                  poster="https://res.cloudinary.com/n8wnodoc/video/upload/so_4.7,f_auto,q_auto/v1797695966/911_gt3_rs_1.jpg"
+                  playsinline loop></video>
                 <span class="cw-play-btn" aria-hidden="true">
                   <svg class="cw-play-icon" viewBox="0 0 24 24">
                     <path d="M8 5.5v13l11-6.5-11-6.5z" />
@@ -5609,8 +5628,10 @@
             <article class="cw-card cw-card--portrait" style="--delay: 0.64s;">
               <div class="cw-frame cw-frame--portrait" role="button" tabindex="0"
                 aria-label="Play BMW ramp color-grade reel" aria-pressed="false">
-                <video class="cw-video" data-src="https://res.cloudinary.com/n8wnodoc/video/upload/v1797695950/BMW_ramp.mp4" preload="none"
-                  poster="https://res.cloudinary.com/n8wnodoc/video/upload/so_5.6,f_auto,q_auto/v1797695950/BMW_ramp.jpg" playsinline loop></video>
+                <video class="cw-video"
+                  data-src="https://res.cloudinary.com/n8wnodoc/video/upload/v1797695950/BMW_ramp.mp4" preload="none"
+                  poster="https://res.cloudinary.com/n8wnodoc/video/upload/so_5.6,f_auto,q_auto/v1797695950/BMW_ramp.jpg"
+                  playsinline loop></video>
                 <span class="cw-play-btn" aria-hidden="true">
                   <svg class="cw-play-icon" viewBox="0 0 24 24">
                     <path d="M8 5.5v13l11-6.5-11-6.5z" />
@@ -5707,8 +5728,10 @@
           <article class="cw-card gym-card--featured" style="--delay: 0.2s;">
             <div class="cw-frame gym-frame--highlight" role="button" tabindex="0"
               aria-label="Play featured Spider-Man mask gym edit" aria-pressed="false">
-              <video class="cw-video" data-src="https://res.cloudinary.com/n8wnodoc/video/upload/v1797696408/Vid_2_f_1.mp4" preload="none"
-                poster="https://res.cloudinary.com/n8wnodoc/video/upload/so_7,f_auto,q_auto/v1797696408/Vid_2_f_1.jpg" playsinline loop></video>
+              <video class="cw-video"
+                data-src="https://res.cloudinary.com/n8wnodoc/video/upload/v1797696408/Vid_2_f_1.mp4" preload="none"
+                poster="https://res.cloudinary.com/n8wnodoc/video/upload/so_7,f_auto,q_auto/v1797696408/Vid_2_f_1.jpg"
+                playsinline loop></video>
               <span class="cw-play-btn" aria-hidden="true">
                 <svg class="cw-play-icon" viewBox="0 0 24 24">
                   <path d="M8 5.5v13l11-6.5-11-6.5z" />
@@ -5755,8 +5778,10 @@
               <article class="cw-card" style="--delay: 0.3s;">
                 <div class="cw-frame gym-frame--tall" role="button" tabindex="0"
                   aria-label="Play hard-cut flex gym edit" aria-pressed="false">
-                  <video class="cw-video" data-src="https://res.cloudinary.com/n8wnodoc/video/upload/v1797696414/Comp_1_1.mp4" preload="none"
-                    poster="https://res.cloudinary.com/n8wnodoc/video/upload/so_7,f_auto,q_auto/v1797696414/Comp_1_1.jpg" playsinline loop></video>
+                  <video class="cw-video"
+                    data-src="https://res.cloudinary.com/n8wnodoc/video/upload/v1797696414/Comp_1_1.mp4" preload="none"
+                    poster="https://res.cloudinary.com/n8wnodoc/video/upload/so_7,f_auto,q_auto/v1797696414/Comp_1_1.jpg"
+                    playsinline loop></video>
                   <span class="cw-play-btn" aria-hidden="true">
                     <svg class="cw-play-icon" viewBox="0 0 24 24">
                       <path d="M8 5.5v13l11-6.5-11-6.5z" />
@@ -5775,8 +5800,11 @@
               <article class="cw-card" style="--delay: 0.38s;">
                 <div class="cw-frame gym-frame--square" role="button" tabindex="0" aria-label="Play neon night gym edit"
                   aria-pressed="false">
-                  <video class="cw-video" data-src="https://res.cloudinary.com/n8wnodoc/video/upload/v1797696400/gym_edit_1.mp4" preload="none"
-                    poster="https://res.cloudinary.com/n8wnodoc/video/upload/so_19,f_auto,q_auto/v1797696400/gym_edit_1.jpg" playsinline loop></video>
+                  <video class="cw-video"
+                    data-src="https://res.cloudinary.com/n8wnodoc/video/upload/v1797696400/gym_edit_1.mp4"
+                    preload="none"
+                    poster="https://res.cloudinary.com/n8wnodoc/video/upload/so_19,f_auto,q_auto/v1797696400/gym_edit_1.jpg"
+                    playsinline loop></video>
                   <span class="cw-play-btn" aria-hidden="true">
                     <svg class="cw-play-icon" viewBox="0 0 24 24">
                       <path d="M8 5.5v13l11-6.5-11-6.5z" />
@@ -5795,8 +5823,11 @@
               <article class="cw-card" style="--delay: 0.46s;">
                 <div class="cw-frame gym-frame--square" role="button" tabindex="0"
                   aria-label="Play heavy contrast gym edit" aria-pressed="false">
-                  <video class="cw-video" data-src="https://res.cloudinary.com/n8wnodoc/video/upload/v1797696389/final_edit_1.mp4" preload="none"
-                    poster="https://res.cloudinary.com/n8wnodoc/video/upload/so_7,f_auto,q_auto/v1797696389/final_edit_1.jpg" playsinline loop></video>
+                  <video class="cw-video"
+                    data-src="https://res.cloudinary.com/n8wnodoc/video/upload/v1797696389/final_edit_1.mp4"
+                    preload="none"
+                    poster="https://res.cloudinary.com/n8wnodoc/video/upload/so_7,f_auto,q_auto/v1797696389/final_edit_1.jpg"
+                    playsinline loop></video>
                   <span class="cw-play-btn" aria-hidden="true">
                     <svg class="cw-play-icon" viewBox="0 0 24 24">
                       <path d="M8 5.5v13l11-6.5-11-6.5z" />
@@ -5953,8 +5984,8 @@
             <article class="cinematic-auto-card has-video" style="--delay: 0.34s;">
               <div class="cw-frame cinematic-frame--9x16" role="button" tabindex="0"
                 aria-label="Tap to unmute cinematic custom edit" aria-pressed="false">
-                <video class="cw-video" data-src="https://res.cloudinary.com/n8wnodoc/video/upload/v1797696752/c1.mp4" muted loop playsinline
-                  preload="metadata"></video>
+                <video class="cw-video" data-src="https://res.cloudinary.com/n8wnodoc/video/upload/v1797696752/c1.mp4"
+                  muted loop playsinline preload="metadata"></video>
                 <span class="cinematic-sound-badge" aria-hidden="true">
                   <svg class="icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                     stroke-linecap="round" stroke-linejoin="round">
@@ -5980,8 +6011,10 @@
             <article class="cw-card has-video" style="--cw-delay: 0.44s;">
               <div class="cw-frame cinematic-frame--9x16" role="button" tabindex="0"
                 aria-label="Play or pause cinematic custom edit 2">
-                <video class="cw-video" data-src="https://res.cloudinary.com/n8wnodoc/video/upload/v1797696789/c2.mp4" preload="none"
-                  poster="https://res.cloudinary.com/n8wnodoc/video/upload/so_5.5,f_auto,q_auto/v1797696789/c2.jpg" playsinline loop></video>
+                <video class="cw-video" data-src="https://res.cloudinary.com/n8wnodoc/video/upload/v1797696789/c2.mp4"
+                  preload="none"
+                  poster="https://res.cloudinary.com/n8wnodoc/video/upload/so_5.5,f_auto,q_auto/v1797696789/c2.jpg"
+                  playsinline loop></video>
                 <div class="cw-play-btn" aria-hidden="true">
                   <svg class="cw-play-icon" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M8 5.5v13l10.5-6.5L8 5.5z" />
@@ -6090,8 +6123,10 @@
               <div class="cw-frame cw-frame--16x9" role="button" tabindex="0"
                 aria-label="Play or pause Collab with PVR Cinemas ( INOX )">
                 <span class="viral-badge"><span class="viral-badge__dot" aria-hidden="true"></span>Collab</span>
-                <video class="cw-video" data-src="https://res.cloudinary.com/n8wnodoc/video/upload/v1797697195/pvr.mp4" preload="none"
-                  poster="https://res.cloudinary.com/n8wnodoc/video/upload/so_7.6,f_auto,q_auto/v1797697195/pvr.jpg" playsinline loop></video>
+                <video class="cw-video" data-src="https://res.cloudinary.com/n8wnodoc/video/upload/v1797697195/pvr.mp4"
+                  preload="none"
+                  poster="https://res.cloudinary.com/n8wnodoc/video/upload/so_7.6,f_auto,q_auto/v1797697195/pvr.jpg"
+                  playsinline loop></video>
                 <div class="cw-play-btn" aria-hidden="true">
                   <svg class="cw-play-icon" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M8 5.5v13l10.5-6.5L8 5.5z" />
@@ -6112,8 +6147,9 @@
               <div class="cw-frame cw-frame--16x9" role="button" tabindex="0" data-label="Iron Man — 4K"
                 aria-label="Tap to unmute Iron Man — 4K" aria-pressed="false">
                 <span class="viral-badge"><span class="viral-badge__dot" aria-hidden="true"></span>4K Premium</span>
-                <video class="cw-video" data-src="https://res.cloudinary.com/n8wnodoc/video/upload/v1797697179/ironman.mp4" muted loop playsinline
-                  preload="metadata"></video>
+                <video class="cw-video"
+                  data-src="https://res.cloudinary.com/n8wnodoc/video/upload/v1797697179/ironman.mp4" muted loop
+                  playsinline preload="metadata"></video>
                 <span class="cinematic-sound-badge" aria-hidden="true">
                   <svg class="icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                     stroke-linecap="round" stroke-linejoin="round">
@@ -6143,8 +6179,10 @@
               <div class="cw-frame cw-frame--1x1" role="button" tabindex="0"
                 aria-label="Play or pause Spider-Man Edit (4.5M+ Views)">
                 <span class="viral-badge"><span class="viral-badge__dot" aria-hidden="true"></span>4.5M+ Views</span>
-                <video class="cw-video" data-src="https://res.cloudinary.com/n8wnodoc/video/upload/v1797697243/spider.mp4" preload="none"
-                  poster="https://res.cloudinary.com/n8wnodoc/video/upload/so_9.7,f_auto,q_auto/v1797697243/spider.jpg" playsinline loop></video>
+                <video class="cw-video"
+                  data-src="https://res.cloudinary.com/n8wnodoc/video/upload/v1797697243/spider.mp4" preload="none"
+                  poster="https://res.cloudinary.com/n8wnodoc/video/upload/so_9.7,f_auto,q_auto/v1797697243/spider.jpg"
+                  playsinline loop></video>
                 <div class="cw-play-btn" aria-hidden="true">
                   <svg class="cw-play-icon" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M8 5.5v13l10.5-6.5L8 5.5z" />
@@ -6165,8 +6203,10 @@
               <div class="cw-frame cw-frame--1x1" role="button" tabindex="0"
                 aria-label="Play or pause Cole Palmer (1.1M+ Views)">
                 <span class="viral-badge"><span class="viral-badge__dot" aria-hidden="true"></span>1.1M+ Views</span>
-                <video class="cw-video" data-src="https://res.cloudinary.com/n8wnodoc/video/upload/v1797697185/Palmar.mp4" preload="none"
-                  poster="https://res.cloudinary.com/n8wnodoc/video/upload/so_5.8,f_auto,q_auto/v1797697185/Palmar.jpg" playsinline loop></video>
+                <video class="cw-video"
+                  data-src="https://res.cloudinary.com/n8wnodoc/video/upload/v1797697185/Palmar.mp4" preload="none"
+                  poster="https://res.cloudinary.com/n8wnodoc/video/upload/so_5.8,f_auto,q_auto/v1797697185/Palmar.jpg"
+                  playsinline loop></video>
                 <div class="cw-play-btn" aria-hidden="true">
                   <svg class="cw-play-icon" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M8 5.5v13l10.5-6.5L8 5.5z" />
