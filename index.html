@@ -2607,6 +2607,28 @@
       pointer-events: none;
     }
 
+    /* Subtle spinner shown only if tapped before background blob finishes downloading */
+    @keyframes cwSpin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .cw-card.is-loading .cw-play-icon,
+    .cw-card.is-loading .cw-pause-icon {
+      display: none;
+    }
+
+    .cw-card.is-loading .cw-play-btn::after {
+      content: "";
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.22);
+      border-top-color: var(--crimson-bright);
+      animation: cwSpin 0.7s linear infinite;
+    }
+
     /* Captions below each frame */
     .cw-caption {
       display: flex;
@@ -6551,21 +6573,59 @@
         });
       }
 
-      function hydrateVideoSource(video) {
-        if (!video) return;
-        if (!video.getAttribute("src") && video.dataset.src) {
-          video.setAttribute("src", video.dataset.src);
+      const blobPromises = new WeakMap();
+      const visibleSections = new Set();
+      let activePendingCard = null;
+
+      function ensureVideoBlob(video) {
+        if (!video) return Promise.resolve();
+        if (video.dataset.blobReady === "1" || video.getAttribute("src")) {
+          return Promise.resolve();
         }
+        if (blobPromises.has(video)) {
+          return blobPromises.get(video);
+        }
+        const rawUrl = video.dataset.src;
+        if (!rawUrl) return Promise.resolve();
+
+        const promise = fetch(rawUrl)
+          .then((res) => {
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            return res.blob();
+          })
+          .then((blob) => {
+            const blobUrl = URL.createObjectURL(blob);
+            video.setAttribute("src", blobUrl);
+            video.dataset.blobReady = "1";
+          })
+          .catch(() => {
+            // Fallback for file:// or network edge cases
+            if (!video.getAttribute("src")) {
+              video.setAttribute("src", rawUrl);
+            }
+          });
+
+        blobPromises.set(video, promise);
+        return promise;
       }
 
       function playAutoCardMuted(autoCard) {
         if (!autoCard) return;
         const autoVideo = autoCard.querySelector(".cw-video");
         if (!autoVideo) return;
-        hydrateVideoSource(autoVideo);
         setAutoCardMuted(autoCard, true);
-        const p = autoVideo.play();
-        if (p && typeof p.catch === "function") p.catch(() => { });
+        if (autoVideo.getAttribute("src")) {
+          const p = autoVideo.play();
+          if (p && typeof p.catch === "function") p.catch(() => { });
+        } else {
+          ensureVideoBlob(autoVideo).then(() => {
+            const sec = autoCard.closest("section");
+            if (sec && visibleSections.has(sec) && !sec.querySelector(".cw-card.is-playing")) {
+              const p = autoVideo.play();
+              if (p && typeof p.catch === "function") p.catch(() => { });
+            }
+          });
+        }
       }
 
       autoCards.forEach((autoCard) => {
@@ -6576,13 +6636,14 @@
         autoVideo.muted = true;
 
         function toggleAutoCardMute() {
-          hydrateVideoSource(autoVideo);
           if (autoVideo.paused) {
             cards.forEach((other) => pauseCard(other));
             pauseAllAutoCards(autoCard);
             setAutoCardMuted(autoCard, false);
-            const p = autoVideo.play();
-            if (p && typeof p.catch === "function") p.catch(() => { });
+            ensureVideoBlob(autoVideo).then(() => {
+              const p = autoVideo.play();
+              if (p && typeof p.catch === "function") p.catch(() => { });
+            });
             return;
           }
 
@@ -6621,6 +6682,10 @@
       }
 
       function pauseCard(card) {
+        card.classList.remove("is-loading");
+        if (activePendingCard === card) {
+          activePendingCard = null;
+        }
         const video = card.querySelector(".cw-video");
         if (video && !video.paused) {
           video.pause();
@@ -6664,24 +6729,33 @@
           }
 
           if (video && hasAttachedSource(video)) {
-            if (!video.getAttribute("src") && video.dataset.src) {
-              video.setAttribute("src", video.dataset.src);
-            }
             card.classList.add("has-video");
-            // Show best #t= frame as thumbnail, but always start playback from 0:00
-            if (!card.dataset.started) {
-              card.dataset.started = "1";
-              if (video.readyState >= 1) {
-                video.currentTime = 0;
-              } else {
-                video.addEventListener("loadedmetadata", () => {
+            const startPlayback = () => {
+              if (activePendingCard !== card) return;
+              activePendingCard = null;
+              card.classList.remove("is-loading");
+              if (!card.dataset.started) {
+                card.dataset.started = "1";
+                if (video.readyState >= 1) {
                   video.currentTime = 0;
-                }, { once: true });
+                } else {
+                  video.addEventListener("loadedmetadata", () => {
+                    video.currentTime = 0;
+                  }, { once: true });
+                }
               }
-            }
-            const playPromise = video.play();
-            if (playPromise && typeof playPromise.catch === "function") {
-              playPromise.catch(() => setCardState(card, false));
+              const playPromise = video.play();
+              if (playPromise && typeof playPromise.catch === "function") {
+                playPromise.catch(() => setCardState(card, false));
+              }
+            };
+
+            activePendingCard = card;
+            if (video.getAttribute("src")) {
+              startPlayback();
+            } else {
+              card.classList.add("is-loading");
+              ensureVideoBlob(video).then(startPlayback);
             }
           } else {
             // Empty solid placeholder preview state until video files/links are added
@@ -6698,25 +6772,42 @@
         });
       });
 
-      // Lazy-load video sources as showcase sections approach the viewport
-      // Lazy-load only the 2 looping muted auto-cards on scroll; click-to-play cards load src on tap/click
-      if ("IntersectionObserver" in window) {
-        const lazyVideoObserver = new IntersectionObserver(
-          (entries, obs) => {
-            for (const entry of entries) {
-              if (entry.isIntersecting) {
-                entry.target.querySelectorAll("video[data-src]").forEach((v) => hydrateVideoSource(v));
-                entry.target.querySelectorAll(".cinematic-auto-card video[data-src]").forEach((v) => hydrateVideoSource(v));
-                obs.unobserve(entry.target);
+      // Background blob preload queue (2 concurrent) after window.load:
+      // 2 looping muted auto-cards first, then remaining videos top-to-bottom.
+      function startVideoBlobQueue() {
+        const autoVideos = autoCards
+          .map((c) => c.querySelector("video[data-src]"))
+          .filter(Boolean);
+        const cardVideos = cards
+          .map((c) => c.querySelector("video[data-src]"))
+          .filter(Boolean);
+        const queue = [...autoVideos, ...cardVideos];
+        let cursor = 0;
+
+        async function worker() {
+          while (cursor < queue.length) {
+            const vid = queue[cursor++];
+            await ensureVideoBlob(vid);
+            const autoParent = vid.closest(".cinematic-auto-card");
+            if (autoParent) {
+              const sec = autoParent.closest("section");
+              if (sec && visibleSections.has(sec) && !sec.querySelector(".cw-card.is-playing")) {
+                playAutoCardMuted(autoParent);
               }
             }
-          },
-          { rootMargin: "450px 0px", threshold: 0.01 }
-        );
-        showcaseSections.forEach((sec) => lazyVideoObserver.observe(sec));
+          }
+        }
+
+        const concurrency = Math.min(2, queue.length);
+        for (let i = 0; i < concurrency; i++) {
+          worker();
+        }
+      }
+
+      if (document.readyState === "complete") {
+        setTimeout(startVideoBlobQueue, 0);
       } else {
-        document.querySelectorAll("video[data-src]").forEach((v) => hydrateVideoSource(v));
-        document.querySelectorAll(".cinematic-auto-card video[data-src]").forEach((v) => hydrateVideoSource(v));
+        window.addEventListener("load", startVideoBlobQueue, { once: true });
       }
 
       // Only allow videos in the currently viewed section to play; stop videos when scrolling past a page
@@ -6726,9 +6817,11 @@
             for (const entry of entries) {
               const section = entry.target;
               if (!entry.isIntersecting) {
+                visibleSections.delete(section);
                 section.querySelectorAll(".cw-card").forEach((card) => pauseCard(card));
                 section.querySelectorAll(".cinematic-auto-card").forEach((autoCard) => pauseAutoCard(autoCard));
               } else {
+                visibleSections.add(section);
                 const sectionCardPlaying = Boolean(section.querySelector(".cw-card.is-playing"));
                 if (!sectionCardPlaying) {
                   section.querySelectorAll(".cinematic-auto-card").forEach((autoCard) => {
